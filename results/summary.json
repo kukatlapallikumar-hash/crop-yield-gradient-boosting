@@ -1,0 +1,155 @@
+{
+  "dataset": {
+    "file": "smart_crop_recommendation_dataset.csv",
+    "sha256": "a43011686f301968b8ec504628900832405688021c30d4eb4d93b1133dcb9c18",
+    "rows": 10000,
+    "columns": 20,
+    "missing_cells": 0,
+    "duplicate_rows": 0
+  },
+  "software": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1"
+  },
+  "seed": 42,
+  "between_crop_variance_share": 0.9951186999187905,
+  "max_abs_predictor_intercorrelation": 0.026855905686165634,
+  "split": {
+    "train": 7000,
+    "validation": 1500,
+    "test": 1500,
+    "test_by_crop": {
+      "Cotton": 250,
+      "Maize": 249,
+      "Potato": 250,
+      "Rice": 256,
+      "Sugarcane": 245,
+      "Wheat": 250
+    }
+  },
+  "tuning": {
+    "xgb_grid": {
+      "max_depth": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "learning_rate": [
+        0.03,
+        0.1
+      ],
+      "subsample": [
+        0.7,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.7,
+        1.0
+      ],
+      "min_child_weight": [
+        1,
+        5
+      ]
+    },
+    "xgb_best": {
+      "colsample_bytree": 0.7,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_child_weight": 5,
+      "subsample": 0.7
+    },
+    "xgb_cv_rmse": 1.0363890645937748,
+    "xgb_grid_size": 64,
+    "rf_grid": {
+      "max_features": [
+        0.33,
+        0.5,
+        1.0
+      ],
+      "min_samples_leaf": [
+        1,
+        5,
+        10
+      ]
+    },
+    "rf_best": {
+      "max_features": 0.5,
+      "min_samples_leaf": 1
+    },
+    "rf_cv_rmse": 1.1228309257597127,
+    "xgb_trees_after_early_stopping": 282
+  },
+  "feature_set_choice": {
+    "cv_rmse_raw": 1.0363890645937748,
+    "cv_rmse_engineered": 1.0398882931430573,
+    "mean_gain": -0.003499228549282618,
+    "se_gain": 0.0016732710529003521,
+    "engineered_used_in_final_model": false
+  },
+  "fit_seconds": {
+    "Crop-mean baseline": 0.0012306239999588797,
+    "Multiple linear regression": 0.020717614000034246,
+    "Random forest": 7.9628753709999955,
+    "XGBoost": 0.22097715199998902
+  },
+  "paired_bootstrap_rmse_gain_xgb_vs_mlr": {
+    "mean": 0.05703962219923935,
+    "ci95": [
+      0.03648209680171994,
+      0.07679132347264692
+    ]
+  },
+  "shap": {
+    "explainer": "TreeExplainer, interventional",
+    "background_rows": 500,
+    "explained_rows": 1500,
+    "expected_value": 22.765721920458116
+  },
+  "shap_checks": {
+    "cereal_N_gt80_share_positive_shap": 0.7434343434343434,
+    "cereal_N_gt80_n": 495,
+    "fert_shap_slope_per_kg_le250": 0.01037766081913167,
+    "fert_shap_slope_per_kg_gt250": 0.009788133580703321,
+    "fert_shap_slope_per_kg_all": 0.010006058287957094,
+    "rain_shap_slope_per_100mm": 0.0981029607118773,
+    "moisture_shap_slope_per_pct": 0.02912133477227764,
+    "wind_shap_slope_per_kmh": -0.045365628948795186,
+    "N_shap_slope_per_kg": 0.004933198054704382,
+    "ph_shap_peak_bin": "(6.4, 6.6]",
+    "ph_shap_range": [
+      -0.5329566305366128,
+      0.4929532742776415
+    ]
+  },
+  "interval90": {
+    "half_width_by_crop": {
+      "Cotton": 1.786,
+      "Maize": 1.746,
+      "Potato": 1.654,
+      "Rice": 1.778,
+      "Sugarcane": 1.538,
+      "Wheat": 1.514
+    },
+    "test_coverage": 0.888,
+    "test_coverage_by_crop": {
+      "Cotton": 0.92,
+      "Maize": 0.936,
+      "Potato": 0.868,
+      "Rice": 0.922,
+      "Sugarcane": 0.857,
+      "Wheat": 0.824
+    }
+  },
+  "deployment": {
+    "model_json_kb": 236.484375,
+    "pipeline_kb": 307.57421875,
+    "single_record_ms": 3.2363068119999525,
+    "batch_per_record_ms": 0.0035928086666672243,
+    "cpu": "x86_64"
+  }
+}
