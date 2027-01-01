@@ -1,0 +1,4 @@
+{"id": "plot-0", "crop": "Maize", "predicted_yield_t_ha": 10.94, "interval90_t_ha": [9.19, 12.68], "top_contributions_t_ha": {"Soil_Moisture": 0.63, "Soil_pH": 0.51, "Wind_Speed": -0.34}, "model": "xgb_yield v1"}
+{"id": "plot-1", "crop": "Potato", "predicted_yield_t_ha": 24.66, "interval90_t_ha": [23.01, 26.32], "top_contributions_t_ha": {"Fertilizer_Used": -0.37, "Soil_Moisture": -0.33, "Soil_pH": 0.29}, "model": "xgb_yield v1"}
+{"id": "plot-3", "crop": "Sugarcane", "predicted_yield_t_ha": 74.21, "interval90_t_ha": [72.68, 75.75], "top_contributions_t_ha": {"Rainfall": -1.01, "Soil_pH": -0.68, "Fertilizer_Used": 0.61}, "model": "xgb_yield v1"}
+{"id": "bad", "error": "missing fields: ['N', 'P', 'K', 'Soil_pH', 'Soil_Moisture', 'Organic_Carbon', 'Temperature', 'Humidity', 'Rainfall', 'Sunlight_Hours', 'Wind_Speed', 'Altitude', 'Fertilizer_Used', 'Pesticide_Used', 'Soil_Type', 'Region', 'Season', 'Irrigation_Type']"}
