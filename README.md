@@ -41,4 +41,4 @@ Everything here runs offline on a public benchmark that appears to be simulated.
 
 ## Licence
 
-The dataset is under the Apache License 2.0 (see DATASET_LICENSE_Apache-2.0.txt).
+The code is under the MIT License (see LICENSE). The dataset is under the Apache License 2.0 (see DATASET_LICENSE_Apache-2.0.txt).
